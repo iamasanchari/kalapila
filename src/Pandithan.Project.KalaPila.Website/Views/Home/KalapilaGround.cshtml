@@ -1,0 +1,102 @@
+@model Pandithan.Project.Kalapila.Data.Models.DiscussionViewModel
+@{
+    ViewData["Title"] = "Kalapila Ground";
+}
+
+@if (ViewBag.ShowVoteAlert != null)
+{
+    <script type="text/javascript">
+        alert('@ViewBag.ShowVoteAlert');
+    </script>
+}
+
+<div class="container-fluid">
+
+    <partial name="_TopNavArea" />
+
+    <div class="row">
+        <div class="col-sm-12 col-lg-8 col-md-10 full-edge-shadow"
+             style="min-height:26px; border-radius:25px; background-color:#ffffff54;">
+            <span class="float-left">
+                <strong><i class="fas fa-comments"></i> @Model.DiscussionTopic.TopicName</strong>
+            </span>
+        </div>
+    </div>
+
+    <div id="ScrollDiv" class="row" style="height:290px;overflow:auto;">
+        <div class="col-12 col-md-10 col-lg-8">
+            <div id="messagesList">
+                @foreach (var m in Model.DiscussionMessages)
+                {
+                    <div>
+                        <strong><i class="fa fa-bell"></i> @m.SenderName</strong> : @m.MessgeContent
+                    </div>
+                }
+            </div>
+            <p id="fixedScrollBottom"></p>
+        </div>
+    </div>
+
+    <div class="row" style="margin-top:10px;">
+        <div class="col-12 col-md-10 col-lg-8 full-edge-shadow" style="min-height:43px;">
+            <input type="text" id="messageInput" maxlength="100" class="float-left"
+                   style="border:none;margin-top:5px;padding:5px;width:85%;border-radius:104px;"
+                   placeholder="Express Your Views....." />
+            <div id="sendButton">
+                <span class="fa-stack" style="vertical-align:top;padding:5px;">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fas fa-paper-plane fa-stack-1x fa-inverse"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.DiscussionTopic.Competors.Count > 0)
+    {
+        <div id="ContainertVoting" class="row box-container-topic" style="margin-top:10px;padding:19px;">
+            <div class="col-sm-12 col-lg-8 col-md-10 full-edge-shadow"
+                 style="min-height:26px;border-radius:25px;background-color:#ffffff54;">
+                <span class="float-left">
+                    <strong><i class="fas fa-trophy"></i> @Model.DiscussionTopic.TopicName</strong>
+                </span>
+            </div>
+
+            @{
+                double totVal = Model.DiscussionTopic.Competors.Sum(x => (double)x.NoOfFans);
+            }
+
+            @foreach (var comp in Model.DiscussionTopic.Competors)
+            {
+                <div class="col-sm-12 col-md-8 col-lg-8 full-edge-shadow rounded Progressdiv">
+                    <form asp-controller="Home" asp-action="RechargeCompetor"
+                          data-ajax="true" data-ajax-method="POST"
+                          data-ajax-complete="postBackResponse">
+                        <input name="competorMapid" type="hidden" value="@comp.TopicCompetorMapId" />
+                        <button type="submit" class="btn btn-success bt-xs" style="margin-top:7px;">
+                            <i class="fa fa-bolt"></i> Upvote Argument
+                        </button>
+                    </form>
+
+                    @{
+                        double perValue = totVal == 0 ? 0 : Math.Round((comp.NoOfFans / totVal) * 100, 2);
+                        string colorClass = perValue >= 50 ? "Sucesscolor" : "FailureColor";
+                    }
+
+                    <div class="float-right @colorClass">
+                        @comp.CompetorName
+                        <div class="fa-stack" style="font-size:18pt;">
+                            <span class="fa fa-battery-empty fa-stack-2x"></span>
+                            <span class="fa-stack-1x" style="font-size:50%;">
+                                @perValue %
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+</div>
+
+<script src="~/lib/microsoftSLR/signalr/dist/browser/signalr.js"></script>
+<script src="~/js/chat.js"></script>

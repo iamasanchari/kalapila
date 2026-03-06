@@ -1,0 +1,59 @@
+<div id="MyPopup" class="modal fade" role="dialog" style="margin-top:100px;">
+    <div class="modal-dialog">
+        <div class="modal-content TopicCreate-bg">
+            <div class="modal-header">
+                <h6 class="modal-title">
+                    <i class="fa fa-book"></i> Create A Topic for Discussion
+                </h6>
+                <button type="button" class="close" data-dismiss="modal">
+                    <i class="fa fa-eye-slash"></i>
+                </button>
+            </div>
+            <div class="modal-body row">
+                <div class="col-sm-12">
+                    <form asp-controller="MyDash" asp-action="CreatePost"
+                          data-ajax="true" data-ajax-method="POST"
+                          data-ajax-complete="postBackResponse">
+
+                        <div class="form-group">
+                            <label><i class="fa fa-trophy"></i> Topic Title</label>
+                            <input required type="text" class="form-control"
+                                   name="TopicName" placeholder="Topic Name" />
+                        </div>
+
+                        <div class="form-group">
+                            Is Your Topic a Debate? Include Voting?
+                            <input type="checkbox" id="isArgumentCb"
+                                   name="IsArgumentCb" value="true" />
+                        </div>
+
+                        <div id="ArgumentCollector">
+                            <div class="form-group">
+                                <input type="text" class="form-control"
+                                       name="Arg1" placeholder="Argument 1" />
+                            </div>
+                            <div class="form-group text-center">V/S</div>
+                            <div class="form-group">
+                                <input type="text" class="form-control"
+                                       name="Arg2" placeholder="Argument 2" />
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="padding:3px;">
+                            <button type="submit" class="btn btn-info bt-sm float-right"
+                                    style="margin-top:7px;margin-left:10px;">
+                                Create Topic <i class="fa fa-plus"></i>
+                            </button>
+                            <input type="button" id="btnClosePopup" data-dismiss="modal"
+                                   value="Cancel" class="btn btn-danger float-right"
+                                   style="margin-top:7px;" />
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <i>Create a topic for discussion. Set Arguments like "God V/s Atheist" for War Mode with voting.</i>
+            </div>
+        </div>
+    </div>
+</div>

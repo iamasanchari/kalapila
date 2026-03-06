@@ -1,0 +1,52 @@
+@model Pandithan.Project.Kalapila.Data.Models.UserModel
+@{
+    ViewData["Title"] = "Welcome To Kalapila";
+}
+
+<div class="container-fluid">
+
+    @if (ViewBag.Invalidlogin != null)
+    {
+        <script>
+            alert('Username Already Taken! Please try with the correct password or create a new username.');
+        </script>
+    }
+
+    <div class="row">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-4 text-center" style="margin-top:69px;">
+            <center>
+                <img src="~/images/kalapilaLOGO.png" class="main-logoAnim" style="max-width:274px;" />
+            </center>
+            <center style="color:white;">
+                One Click &nbsp; Signup | Login
+            </center>
+
+            <center>
+                <div style="margin-top:50px;">
+                    <form method="post" action="/" style="padding:5px;">
+                        <div>
+                            <input type="text" required name="UserName" maxlength="20"
+                                   placeholder="Your Nick Name"
+                                   style="border:none;padding:7px;border-radius:104px;text-align:center;"
+                                   class="form-control" />
+                        </div>
+                        <br />
+                        <div>
+                            <input type="password" required name="Password" maxlength="20"
+                                   placeholder="Your Password"
+                                   style="border:none;padding:7px;border-radius:104px;text-align:center;"
+                                   class="form-control" />
+                        </div>
+                        <div style="padding:14px;">
+                            <input type="submit" class="btn btn-dark"
+                                   style="padding:9px 30px;border-radius:104px;float:right;"
+                                   value="Go" />
+                        </div>
+                    </form>
+                </div>
+            </center>
+        </div>
+    </div>
+
+</div>

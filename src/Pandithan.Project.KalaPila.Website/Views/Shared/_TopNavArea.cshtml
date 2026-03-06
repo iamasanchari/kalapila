@@ -1,0 +1,36 @@
+@{
+    // Read nickname directly from the request cookie via ViewContext
+    string nicknameView = Context.Request.Cookies["NickName"] ?? string.Empty;
+}
+
+<div class="row">
+    <div class="col-sm-12 col-md-10 col-lg-8 bottom-edge-shadow" style="padding:15px;margin-bottom:10px;">
+        <div class="row">
+            <div class="col-sm-12">
+                <a href="/mydash/" class="float-left">
+                    <img src="~/images/kalapilaLOGO.png" style="max-width:100px;" />
+                </a>
+                <span class="float-right" style="color:white;padding:3px;">
+                    <a href="/myDash">
+                        <span class="full-edge-shadow" style="padding:3px;color:white;">
+                            <i class="fa fa-home fa-lg"></i>
+                        </span>
+                    </a>
+                    <a href="/">
+                        <span class="full-edge-shadow" style="padding:3px;color:#232323;">
+                            <i class="fa fa-power-off fa-lg"></i>
+                        </span>
+                    </a>
+                </span>
+            </div>
+            <div class="col-sm-12">
+                <div class="float-left">
+                    <i class="fa fa-dashboard"></i>
+                </div>
+                <div class="float-right" style="text-transform:lowercase; color:white;">
+                    <i class="fa fa-user"></i> @nicknameView
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,82 @@
+@model Pandithan.Project.Kalapila.Data.Models.DashBoardModel
+@{
+    ViewData["Title"] = "My Dashboard";
+}
+
+<div class="container-fluid">
+
+    <partial name="_TopNavArea" />
+
+    <div class="row box-container-topic">
+        <div class="col-sm-12">
+            <button type="button" class="btn btn-info btn-sm"
+                    data-toggle="modal" data-target="#MyPopup">
+                <i class="fa fa-plus"></i> Create Topic
+            </button>
+        </div>
+
+        <partial name="_CreateTopic" />
+    </div>
+
+    <div class="row box-container-topic">
+        <div style="color:white;">
+            <i class="fa fa-hand-holding"></i> Discussion Topics
+        </div>
+
+        @foreach (var topic in Model.DiscussionTopics.Where(t => t.Competors.Count == 0))
+        {
+            <div class="col-sm-12 full-edge-shadow topic-box rounded">
+                <a href="/Home/KalapilaGround/@topic.TopicId">
+                    <div>
+                        <i class="fa fa-bullhorn" aria-hidden="true"></i> @topic.TopicName
+                        <span class="fa-stack float-right">
+                            <i class="fa fa-paper-plane"></i>
+                        </span>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+
+    <div class="row box-container-topic" style="margin-top:20px;">
+        <div style="color:white;">
+            <i class="fa fa-fighter-jet"></i> Debate Topics
+        </div>
+
+        @foreach (var topic in Model.DiscussionTopics.Where(t => t.Competors.Count > 1))
+        {
+            double totVal = topic.Competors.Sum(x => (double)x.NoOfFans);
+
+            <div class="col-sm-12 full-edge-shadow topic-box-war rounded">
+                <a href="/Home/KalapilaGround/@topic.TopicId">
+                    <div>
+                        <i class="fa fa-handshake" aria-hidden="true"></i> @topic.TopicName
+                        <span class="fa-stack float-right">
+                            <i class="fa fa-paper-plane"></i>
+                        </span>
+                    </div>
+                    <div>
+                        <span class="float-right">
+                            @foreach (var comp in topic.Competors)
+                            {
+                                double perValue = totVal == 0 ? 0 : Math.Round((comp.NoOfFans / totVal) * 100, 2);
+                                string colorClass = perValue >= 50 ? "Sucesscolor" : "FailureColor";
+
+                                <span style="color:white;">
+                                    <span class="fa-stack @colorClass">
+                                        <span class="fa fa-battery-empty fa-stack-2x"></span>
+                                        <strong class="fa-stack-1x" style="font-size:40%;">
+                                            @perValue %
+                                        </strong>
+                                    </span>
+                                    @comp.CompetorName
+                                </span>
+                            }
+                        </span>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+
+</div>
